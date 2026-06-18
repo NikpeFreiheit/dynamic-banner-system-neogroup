@@ -37,7 +37,6 @@ period}) that decide whether it is eligible for a given display context.
 
 **Resolution** — The query-time selection: given a display context, filter eligible banners and pick one winner (by priority / weight). This is context resolution (pull) — the banner is chosen when it is requested for a context, rather than pushed or precomputed in advance.
 
-**Fallback** — The static image provided with every animated banner, the animation
-fails to load, or no animated banner is eligible.
+**Fallback** — The static image provided with every animated banner, shown when the animation can't be displayed or no animated banner is eligible.
 
 **Display context** — The request payload from the client: `{ slot, platform, theme, locale, now }`.
