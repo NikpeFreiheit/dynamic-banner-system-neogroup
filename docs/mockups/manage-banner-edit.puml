@@ -1,0 +1,24 @@
+@startsalt
+{+
+  <b>Edit banner
+  { Name | "summer_welcome_ios_dark" }
+  { Slot | ^welcome^ }
+  Platforms:  [X] Web  [X] iOS  [ ] Android   ' (or "all")
+  Themes:     [ ] Light  [X] Dark
+  { Campaign | ^Summer^ }
+  { Active from | "2026-06-01" | to | "2026-06-30" }
+  { Priority | "10" }
+  ==
+  Animated asset (animation file)
+  { [ Upload animation ] | "summer_welcome (420KB) OK" }
+  Static fallback (required)
+  { [ Upload fallback ]  | "summer_welcome.png   (88KB)  OK" }
+  ==
+  Preview
+  {+
+  [ welcome banner preview ]
+  }
+  ==
+  { [ Cancel ] | [ Save draft ] | [ Publish ] }
+}
+@endsalt

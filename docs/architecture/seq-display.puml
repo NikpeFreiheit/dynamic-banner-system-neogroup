@@ -1,0 +1,20 @@
+@startuml
+autonumber
+title "Resolve banner for a display context"
+
+participant "Consumer (client)" as client
+participant "Delivery API" as api
+database "Banner DB (MongoDB)" as db
+
+client -> api : GET /banners/resolve { slot, platform, theme, locale, now }
+api -> db : Find eligible banners (active, in-period, platform/theme match)
+db --> api : Candidate banners
+api -> api : Pick winner by priority (else slot default)
+api --> client : Banner { animation URL, static fallback URL, meta }
+
+note over client
+  The response carries both the animation and a static
+  fallback reference, so the consumer can use the animation
+  or fall back to the static image.
+end note
+@enduml

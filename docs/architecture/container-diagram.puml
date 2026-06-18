@@ -1,0 +1,31 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+LAYOUT_WITH_LEGEND()
+set separator none
+
+title Container Diagram
+
+Person(user, "End User", "Registers via web / iOS / Android")
+Person(mkt, "Marketing Manager", "Uploads and customizes banners")
+
+System_Ext(reg, "Registration clients (web / iOS / Android)", "Request a banner for their display context")
+System_Ext(sso, "Internal System / SSO", "Authenticates marketing users")
+System_Ext(cdn, "Asset Storage / CDN", "Hosts banner assets")
+
+System_Boundary(banner, "Banner Service") {
+    Container(mgmtui, "Banner Management UI", "Marketing UI: upload & target banners")
+    Container(mgmt, "Management API", "CRUD banners / campaigns / assets")
+    Container(delivery, "Delivery API", "Resolve banner for a display context")
+    ContainerDb(db, "Banner Database (MongoDB)", "Banner documents (assets embedded), campaigns")
+}
+
+Rel(mkt, mgmtui, "Manage banners via UI")
+Rel(mgmtui, mgmt, "CRUD requests; identity from SSO session")
+Rel_L(mgmt, sso, "Validates session / role")
+Rel(mgmt, db, "Reads/writes banners, targeting, campaigns")
+Rel(mgmt, cdn, "Uploads assets")
+Rel(reg, delivery, "GET /banners/resolve { slot, platform, theme, ... }")
+Rel(delivery, db, "Reads eligible banners")
+Rel(reg, cdn, "Loads banner asset")
+Rel(reg, user, "Shows banner during registration")
+@enduml

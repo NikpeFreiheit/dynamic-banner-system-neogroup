@@ -1,0 +1,29 @@
+@startuml
+autonumber
+skinparam actorStyle awesome
+title "Marketing uploads and targets a banner"
+
+actor "Marketing Manager" as mkt
+participant "Banner Management UI" as ui
+participant "Management API" as api
+participant "Internal System / SSO" as sso
+participant "CDN" as cdn
+database "Banner DB (MongoDB)" as db
+
+mkt -> ui : Open banner management interface
+ui -> api : Request (carries session)
+api -> sso : Validate session / resolve role
+sso --> api : Identity + role confirmed
+
+mkt -> ui : Upload animated asset + static fallback
+ui -> api : POST /banners/{id}/assets
+api -> api : Validate type / size / dimensions (NFR-010..012)
+api -> cdn : Store assets
+cdn --> api : Asset URLs
+
+mkt -> ui : Set slot, platforms, themes, campaign, period, priority
+ui -> api : POST/PUT /banners
+api -> db : Persist banner + targeting
+db --> api : Saved
+api --> ui : Success (banner scheduled / active)
+@enduml

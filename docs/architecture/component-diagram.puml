@@ -1,0 +1,47 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+LAYOUT_WITH_LEGEND()
+set separator none
+
+title Component Diagram — Banner Service
+
+Person(mkt, "Marketing Manager", "Uploads and customizes banners")
+System_Ext(reg, "Registration clients (web / iOS / Android)", "Request a banner for their display context")
+System_Ext(sso, "Internal System / SSO", "Authenticates marketing users")
+System_Ext(cdn, "Asset Storage / CDN", "Hosts banner assets")
+ContainerDb(db, "Banner Database (MongoDB)", "Banner documents, campaigns")
+
+System_Boundary(banner, "Banner Service") {
+
+   Container_Boundary(mgmt_plane, "Management (marketing-facing)") {
+        Component(ui, "Banner Management UI", "Marketing screens: list, create / edit, upload, schedule, preview")
+        Component(crud, "Banner & Campaign CRUD", "Create / edit / enable / disable / archive; targeting params")
+        Component(asset, "Asset Upload & Validation", "Accepts animation + fallback; validates type / size / dimensions")
+    }
+
+    Container_Boundary(delivery_plane, "Delivery (serving)") {
+        Component(ctx, "Context Handler", "Parses { slot, platform, theme, locale, now }")
+        Component(elig, "Eligibility Filter", "Filters active + in-period + platform / theme match")
+        Component(res, "Resolver", "Picks winner by priority; falls back to slot default")
+        Component(cache, "Resolution Cache", "Caches result per context")
+    }
+}
+
+' Management flow (marketing)
+Rel(mkt, ui, "Manage banners")
+Rel(ui, sso, "Authenticated via internal system / SSO (inherited)")
+Rel(ui, crud, "Create / edit banners & campaigns")
+Rel(ui, asset, "Upload assets")
+Rel(crud, db, "Reads / writes banners, campaigns")
+Rel(asset, cdn, "Stores assets")
+Rel(asset, db, "Writes asset metadata")
+
+' Delivery flow (serving)
+Rel(reg, ctx, "GET /banners/resolve")
+Rel(ctx, cache, "Lookup")
+Rel(cache, elig, "On miss")
+Rel(elig, db, "find() eligible banners (single collection)")
+Rel(elig, res, "Candidate banners")
+Rel(res, ctx, "Winning banner + asset URLs")
+Rel(reg, cdn, "Loads banner asset")
+@enduml

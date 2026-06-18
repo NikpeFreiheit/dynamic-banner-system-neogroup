@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Registration - Completion (banner slot)
+  You're all set!
+  {+
+  [   animated completion banner   ]
+  [   (static fallback if unsupported)   ]
+  }
+  --
+  { [ Go to app ] }
+}
+@endsalt

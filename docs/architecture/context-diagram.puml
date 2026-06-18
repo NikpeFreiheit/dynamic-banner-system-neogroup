@@ -1,0 +1,21 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Context diagram
+
+Person(user, "End User", "Registers via web / iOS / Android")
+Person(mkt, "Marketing Manager", "Uploads and customizes banners")
+System(banner, "Banner Service", "Stores, targets, and serves registration banners; management interface for marketing")
+System_Ext(reg, "Registration Product", "Web + mobile apps; show banners during registration")
+System_Ext(sso, "Internal System / SSO", "Authenticates marketing users")
+System_Ext(cdn, "Asset Storage / CDN", "Hosts and serves banner assets")
+
+Rel(mkt, banner, "Upload & customize banners via management interface")
+Rel(banner, sso, "Authenticates marketing users")
+Rel(reg, banner, "Requests banner for display context")
+Rel(banner, cdn, "Stores / references assets")
+Rel(reg, cdn, "Loads banner assets")
+Rel(reg, user, "Shows banner during registration")
+@enduml

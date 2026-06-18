@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Registration - Welcome (banner slot)
+  {+
+  [   animated welcome banner   ]
+  [   (static fallback if unsupported)   ]
+  }
+  --
+  Create your account
+  { Email | "                    " }
+  { [ Continue ] }
+}
+@endsalt

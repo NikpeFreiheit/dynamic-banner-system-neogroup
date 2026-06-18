@@ -1,0 +1,14 @@
+@startsalt
+{
+  { <b>Banners (Marketing) | [+ New banner] }
+  ==
+  {#
+  Name                     | Slot       | Platforms     | Theme | Campaign | Period        | Status   | Pri | Actions
+  summer_welcome_ios_dark  | welcome    | iOS           | dark  | Summer   | 01.06-30.06   | active   | 10  | [Edit] [Disable]
+  default_welcome          | welcome    | all           | light | -        | always        | active   | 1   | [Edit] [Disable]
+  cashback_done_android    | completion | Android       | light | Cashback | 10.06-20.06   | scheduled| 5   | [Edit] [Disable]
+  }
+  ~~
+  Filter: { Slot: ^all^ | Platform: ^all^ | Campaign: ^all^ | Status: ^all^ }
+}
+@endsalt

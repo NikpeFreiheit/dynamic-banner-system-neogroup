@@ -1,0 +1,6 @@
+# User stories
+
+| User type (role) | Action and Expected Outcome |
+| --- | --- |
+| Marketing Manager | 1. As a Marketing Manager, I want to upload an animated banner and a static fallback, so that users see rich animated content, with a static fallback shown when the animation can't be displayed. <br> 2. As a Marketing Manager, I want to target a banner by platform, theme and promotion, and schedule its active period, so that I can run platform- and campaign-specific promotions without engineering. <br> 3. As a Marketing Manager, I want to set priority between overlapping banners, so that the right one wins during a campaign. <br> 4. As a Marketing Manager, I want to manage (edit / enable / disable / archive) existing banners, so that content stays accurate. |
+| End User (registering) | As a user registering on web or mobile, I want to see a relevant welcome banner at the start and a completion banner at the end, appropriate to my platform and theme, so that the experience feels current and consistent. |

@@ -1,0 +1,43 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+class banners <<collection>> {
+  _id
+  name
+  slot : welcome | completion
+  status : draft | scheduled | active | archived
+  priority : int
+  weight : int  ' A/B (Phase 2)
+  platforms : [ web | ios | android | all ]
+  themes : [ light | dark ]
+  locales : [ ... ]
+  validFrom / validTo
+  assets : { animation, fallback }  ' embedded
+  campaignId  ' reference
+}
+
+class campaigns <<collection>> {
+  _id
+  name
+  status
+  validFrom / validTo
+}
+
+class impressions <<collection>> {
+  _id
+  bannerId  ' reference
+  slot
+  platform
+  shownAt
+}
+
+banners "many" --> "0..1" campaigns : campaignId
+impressions "many" --> "1" banners : bannerId
+
+note bottom of banners
+  assets embedded (read together at resolution);
+  campaignId referenced (reused across banners).
+  Resolution is a single-collection read.
+end note
+@enduml
